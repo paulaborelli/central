@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de modelos</title>
+<meta name="claude:search" content="Central de modelos e materiais de RH organizada por empresas e por modelos reutilizáveis. Mostra um mapa de reaproveitamento cruzando modelos e empresas, lista de materiais com busca e filtros, e permite cadastrar, editar e abrir cada material. Cada empresa tem um passo a passo com checklist para montar seu Portal de RH a partir de um portal base. Visual clean em creme e vinho, com menu lateral, como um painel ou biblioteca de templates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, elegante, de consultoria — pouco ruído, muito ar
+   IDEA: um arquivo de modelos de consultoria; cada modelo é uma matriz que se adapta a várias empresas
+   PICTURE: mapa de reaproveitamento — modelos x empresas, pontos vinho onde já existe versão
+   COLOUR and TYPE: creme + vinho + rosado; Instrument Serif itálico nos destaques, Inter no texto
+   LAYOUT: menu lateral vinho, conteúdo em creme, cartões brancos de cantos suaves */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1ec,#171012);--card:light-dark(#fffdfb,#221719);--ink:light-dark(#2b1b20,#f3e7ea);--mute:light-dark(#7d6a6f,#b9a3a9);--line:light-dark(#eadfd9,#3a2a2e);--wine:light-dark(#7a1f3d,#e08aa5);--wineD:#4a1426;--blush:light-dark(#f4e1e6,#3a2028);--ok:light-dark(#2f6b4f,#8fd1ae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+h1 em,h2 em,h3 em{color:var(--wine)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+a{color:var(--wine)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--wineD);color:#f6e6eb;padding:24px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 6px}
+.mono{width:40px;height:40px;border-radius:12px;background:#f6e6eb;color:var(--wineD);display:grid;place-items:center;font:italic 22px "Instrument Serif",serif;flex:none}
+.brand b{display:block;font-weight:600;font-size:14px}.brand small{opacity:.7;font-size:12.5px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{color:inherit;text-decoration:none;padding:10px 12px;border-radius:10px;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.nav a:hover{background:rgba(255,255,255,.07)}.nav a.on{background:#f6e6eb;color:var(--wineD);font-weight:600}
+.nav a span{font-size:12.5px;opacity:.75}
+.side .add{margin-top:auto;background:#f6e6eb;color:var(--wineD);border:0;border-radius:12px;padding:12px;font-weight:600;cursor:pointer;min-height:44px}
+#aviso:empty{display:none}#aviso{background:var(--blush);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+main{padding:clamp(20px,3.4vw,44px);max-width:1240px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(34px,4.4vw,48px)}.top p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.btn{background:var(--wine);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;min-height:44px}
+:root[data-theme=dark] .btn{color:#1b0f12}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#1b0f12}}
+.ghost{background:transparent;color:var(--wine);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat.hero{background:var(--wine);color:#fff;border-color:transparent}
+:root[data-theme=dark] .stat.hero{color:#1b0f12}
+.stat b{display:block;font:400 clamp(32px,3.6vw,42px)/1 "Instrument Serif",serif}.stat small{font-size:13px;opacity:.8}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.side .nav small{display:none}.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:14px}.nav{flex-direction:row;flex-wrap:wrap;width:100%}.nav a{padding:8px 12px}.nav a span{margin-left:6px}.side .add{margin:0 0 0 auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="mono">P</div><div><b>Paula Borelli</b><small>Contemporânea RH</small></div></div>
+  <nav class="nav" id="nav">
+    <a href="#inicio" data-v="inicio">Visão geral</a>
+    <a href="#modelos" data-v="modelos">Modelos <span id="nM"></span></a>
+    <a href="#empresas" data-v="empresas">Empresas <span id="nE"></span></a>
+    <a href="#materiais" data-v="materiais">Todos os materiais <span id="nI"></span></a>
+  </nav>
+  <div class="nav"><small style="opacity:.6;padding:0 12px">Atalhos</small>
+    <a href="https://paulaborelli.github.io/gotrampo/" target="_blank" rel="noopener">GoTrampo – Central ↗</a>
+    <a href="https://paulaborelli.github.io/zenfisio/" target="_blank" rel="noopener">Portal ZenFisio ↗</a>
+  </div>
+  <button class="add" id="addBtn" type="button">+ Novo material</button>
+  <button class="add" id="keyBtn" type="button" style="margin:0;background:transparent;color:#f6e6eb;border:1px solid rgba(255,255,255,.3)">Entrar para editar</button>
+</aside>
+<main><div id="aviso"></div><div id="view"><p class="note" id="loading">Carregando sua central…</p></div></main>
+</div>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+.sec h2{font-size:30px;margin-bottom:4px}.sec .note{margin:0 0 14px}
+.mx{overflow-x:auto}
+.mx table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.mx th{font-weight:500;color:var(--mute);font-size:12.5px;padding:6px 4px;vertical-align:bottom;text-align:center;white-space:nowrap}
+.mx th.r{text-align:left;color:var(--ink);font-size:14px;font-weight:500;white-space:normal;padding:8px 10px 8px 0;min-width:170px}
+.mx td{text-align:center;padding:5px 4px;border-top:1px solid var(--line)}
+.dot{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;display:inline-grid;place-items:center;font-size:12px;font-weight:600}
+.dot.on{background:var(--wine);color:#fff}.dot.on.wip{background:var(--blush);color:var(--wine);box-shadow:inset 0 0 0 2px var(--wine)}
+.dot.off{background:transparent;color:var(--line);font-size:18px}.dot.off:hover{color:var(--wine);background:var(--blush)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:12px;align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.list{display:flex;flex-direction:column}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.ic{width:38px;height:38px;border-radius:10px;background:var(--blush);color:var(--wine);display:grid;place-items:center;font:italic 19px "Instrument Serif",serif;flex:none}
+.row{flex-wrap:wrap}.row .t{flex:1 1 230px}.row .t b{font-weight:500;display:block;line-height:1.3}.row .t small{color:var(--mute);font-size:13px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--blush);color:var(--wine);white-space:nowrap}
+.tag.ok{background:transparent;color:var(--ok);box-shadow:inset 0 0 0 1px currentColor}
+.lk{font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;padding:8px 4px}
+.mini{background:none;border:0;color:var(--mute);cursor:pointer;font-size:13px;padding:8px 6px;min-height:36px}
+.mini:hover{color:var(--wine)}
+.how{background:var(--blush);border-radius:14px;padding:14px 16px;font-size:14px;margin:0 0 14px}
+.how ol{margin:6px 0 0;padding-left:20px}.how li{margin:3px 0}
+.grp{font:400 22px "Instrument Serif",serif;margin:18px 0 4px;color:var(--wine)}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.step input[type=checkbox]{width:22px;height:22px;accent-color:var(--wine);margin-top:2px;cursor:pointer}
+.step b{font-weight:500}.step p{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
+.step.ok b{text-decoration:line-through;opacity:.6}
+.step .url{width:100%;margin-top:8px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:16px;min-height:40px}
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 6px}.prog .bar{flex:1}
+</style>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.mcard{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:transform .15s}
+.mcard:hover{transform:translateY(-2px);border-color:var(--wine)}
+.mcard h3{font-size:26px}.mcard p{margin:0;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.chip.has{background:var(--wine);color:#fff;border-color:transparent}
+:root[data-theme=dark] .chip.has{color:#1b0f12}
+.bar{height:6px;border-radius:9px;background:var(--blush);overflow:hidden}.bar i{display:block;height:100%;background:var(--wine);border-radius:9px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters input,.filters select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.filters input{flex:1 1 220px}
+.back{display:inline-block;margin-bottom:10px;text-decoration:none;font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(30,10,16,.45);display:none;place-items:center;padding:16px;z-index:9}
+.ov.open{display:grid}
+.dlg{background:var(--card);border-radius:20px;padding:24px;width:min(560px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line)}
+.dlg h2{font-size:32px;margin-bottom:14px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)}
+.f .w{grid-column:1/-1}
+.f input,.f select,.f textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+.f textarea{min-height:80px;resize:vertical}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.acts .del{margin-right:auto;color:#b3261e;border-color:transparent}
+.err{color:#b3261e;font-size:13px;min-height:1em;margin-top:8px}
+@media(max-width:600px){.f{grid-template-columns:1fr}}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dT">
+ <form class="dlg" id="frm">
+  <h2 id="dT">Novo <em>material</em></h2>
+  <div class="f">
+   <label class="w">Título<input id="fTit" required placeholder="Ex.: Portal de RH – Copagril"></label>
+   <label>Modelo<select id="fMod"></select></label>
+   <label id="lNM" hidden>Nome do novo modelo<input id="fNM"></label>
+   <label>Empresa<select id="fEmp"></select></label>
+   <label id="lNE" hidden>Nome da nova empresa<input id="fNE"></label>
+   <label>Tipo<select id="fTipo"><option>Documento</option><option>Site / Portal</option><option>Formulário</option><option>Apresentação</option><option>Painel</option><option>Planilha</option><option>Design</option></select></label>
+   <label>Status<select id="fSt"><option>Pronto</option><option>Em andamento</option><option>Rascunho</option></select></label>
+   <label>Onde está<select id="fOnde"><option>Claude</option><option>Google Drive</option><option>Canva</option><option>GitHub</option><option>Typeform</option><option>Computador</option><option>Outro</option></select></label>
+   <label>Link<input id="fLink" type="url" placeholder="https://…"></label>
+   <label class="w">Notas e adaptações<textarea id="fNota" placeholder="O que mudou em relação ao modelo base"></textarea></label>
+  </div>
+  <p class="err" id="fErr"></p>
+  <div class="acts"><button type="button" class="btn ghost del" id="fDel" hidden>Excluir</button><button type="button" class="btn ghost" id="fCan">Cancelar</button><button class="btn" id="fOk">Salvar</button></div>
+ </form>
+</div>
+
+<div class="ov" id="ovK" role="dialog" aria-modal="true" aria-labelledby="kT">
+ <form class="dlg" id="frmK" style="width:min(420px,100%)">
+  <h2 id="kT">Chave de <em>edição</em></h2>
+  <p class="note" style="margin-top:0">A mesma chave que você cadastrou no Apps Script. Fica guardada neste navegador.</p>
+  <div class="f"><label class="w">Chave<input id="kIn" type="password" autocomplete="current-password" required></label></div>
+  <p class="err" id="kErr"></p>
+  <div class="acts"><button type="button" class="btn ghost" id="kCan">Cancelar</button><button class="btn" id="kOk">Entrar</button></div>
+ </form>
+</div>
+<script>
+{
+// Cole aqui a URL do Apps Script da planilha (termina em /exec). Vazia = só leitura, a partir do dados.json.
+const SCRIPT_URL='';
+let chave='';try{chave=localStorage.getItem('central_chave')||''}catch(x){}
+async function enviar(body){
+  if(!SCRIPT_URL) throw new Error('a planilha ainda não foi ligada (veja o README)');
+  if(!chave){abrirChave();throw new Error('entre com a chave de edição')}
+  const r=await fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({...body,chave})});const j=await r.json();
+  if(!j.ok){if(/chave/.test(j.erro||'')){chave='';try{localStorage.removeItem('central_chave')}catch(x){}}throw new Error(j.erro||'erro na planilha')}
+  return j;
+}
+const db={collection:c=>({doc:id=>({
+  set:async o=>{await enviar({acao:'salvar',colecao:c,id,dados:o});const L=S[c],i=L.findIndex(x=>x.id===id),n={...o,id};i<0?L.push(n):L[i]=n;render()},
+  delete:async()=>{await enviar({acao:'excluir',colecao:c,id});S[c]=S[c].filter(x=>x.id!==id);render()}})})};
+const S={empresas:[],modelos:[],itens:[],progresso:[]},got={ok:0};
+const BASE='zenfisio', SEM_PORTAL=['zenfisio','gotrampo'];
+const P=[
+ {g:'Preparar',id:'repo',t:'Criar a cópia do portal no GitHub',d:'Um repositório novo a partir do da ZenFisio (ex.: paulaborelli/nome-da-empresa), com o GitHub Pages ativado. Eu posso fazer isso por você.'},
+ {g:'Preparar',id:'pasta',t:'Criar a pasta da empresa no Google Drive',d:'É onde vão ficar as 10 planilhas copiadas abaixo.'},
+ {g:'Planilhas',id:'acesso',u:1,t:'Acesso e Solicitações',d:'Login do RH e dos gestores, férias, folgas, painel e confirmação das solicitações. Faça esta primeiro: as outras telas restritas usam este login.'},
+ {g:'Planilhas',id:'admissao',u:1,t:'Admissão e Checklists',d:'Ficha de admissão, admissão (admin), checklist de contratação e checklist de desligamento.'},
+ {g:'Planilhas',id:'avaliacoes',u:1,t:'Avaliações de experiência',d:'Avaliação do colaborador, avaliação do líder e entrevistas de acompanhamento.'},
+ {g:'Planilhas',id:'desligamento',u:1,t:'Desligamento',d:'Solicitação de desligamento e entrevista de desligamento.'},
+ {g:'Planilhas',id:'gestao',u:1,t:'Gestão e Metas',d:'Painel de gestão, perfil da equipe e fechamento de metas.'},
+ {g:'Planilhas',id:'feedback',u:1,t:'Feedback',d:'Registro de feedback (1:1 entre gestor e colaborador).'},
+ {g:'Planilhas',id:'ouvidoria',u:1,t:'Ouvidoria',d:'Formulário da página inicial e painel da ouvidoria.'},
+ {g:'Planilhas',id:'ponto',u:1,t:'Análise de ponto',d:'Relatórios de ponto, abonos e feriados.'},
+ {g:'Planilhas',id:'calendario',u:1,t:'Calendário',d:'Aniversários, admissões e férias.'},
+ {g:'Planilhas',id:'aniversariantes',u:1,t:'Aniversariantes do mês',d:'Esta não tem script: em Arquivo › Compartilhar › Publicar na Web, publique a aba dos aniversariantes e cole aqui o link da planilha.'},
+ {g:'Adaptar',id:'nome',t:'Trocar o nome “ZenFisio”',d:'Aparece em cerca de 20 arquivos. Eu faço essa troca na cópia.'},
+ {g:'Adaptar',id:'marca',t:'Logo e cores',d:'Trocar o logo (assets/logo.png) e o verde da ZenFisio (#4A7C59) pelas cores da empresa.'},
+ {g:'Adaptar',id:'manual',t:'Manual de Conduta e Cultura',d:'O conteúdo é todo da ZenFisio: reescrever com os valores e regras da nova empresa.'},
+ {g:'Adaptar',id:'metas',t:'Áreas do Fechamento de Metas',d:'Hoje são Vendas, CS, Marketing e P&D. Definir as áreas da empresa ou tirar esse módulo.'},
+ {g:'Adaptar',id:'logins',t:'Cadastrar os acessos',d:'Incluir RH e gestores na planilha de Acesso e Solicitações.'},
+ {g:'Adaptar',id:'teste',t:'Testar tudo',d:'Enviar um teste em cada formulário e conferir se chegou na planilha certa. Depois, apagar os testes.'}
+];
+const prog=id=>S.progresso.find(p=>p.id===id)||{feito:{},urls:{}};
+const pct=id=>{const f=prog(id).feito||{};return Math.round(P.filter(s=>f[s.id]).length/P.length*100)};
+function vPortal(eid){
+  const p=prog(eid),f=p.feito||{},u=p.urls||{},n=pct(eid);let g='';
+  return `<section class="card sec" style="margin-bottom:14px" id="portal"><h2>Portal de RH: <em>passo a passo</em></h2><p class="note">Baseado no portal da ZenFisio, o mais completo. Marque cada etapa conforme for fazendo.</p>
+  <div class="prog"><div class="bar"><i style="width:${n}%"></i></div><span class="note">${n}% feito</span></div>
+  <div class="how"><b>Como copiar cada planilha</b><ol><li>Abra a planilha correspondente da ZenFisio e vá em Arquivo › Fazer uma cópia. O script vem junto.</li><li>Na cópia, apague as linhas de dados e mantenha os cabeçalhos.</li><li>Em Extensões › Apps Script, procure e-mails ou IDs de planilha da ZenFisio no código e troque pelos da nova empresa.</li><li>Clique em Implantar › Nova implantação › App da Web, com “Executar como: eu” e acesso “Qualquer pessoa”.</li><li>Copie a URL que termina em /exec e cole no campo da etapa. Com as URLs aqui, eu troco tudo na cópia do portal.</li></ol></div>
+  ${P.map(s=>{const h=s.g!==g?`<div class="grp">${s.g}</div>`:'';g=s.g;return h+`<div class="step ${f[s.id]?'ok':''}"><input type="checkbox" data-pe="${esc(eid)}" data-ps="${s.id}" ${f[s.id]?'checked':''} aria-label="${esc(s.t)}"><div><b>${esc(s.t)}</b><p>${esc(s.d)}</p>${s.u?`<input class="url" type="url" placeholder="Cole aqui a URL" data-pe="${esc(eid)}" data-pu="${s.id}" value="${esc(u[s.id]||'')}">`:''}</div></div>`}).join('')}</section>`;
+}
+async function saveProg(eid,mut){
+  const cur=prog(eid),o={feito:{...(cur.feito||{})},urls:{...(cur.urls||{})}};mut(o);
+  try{await db.collection('progresso').doc(eid).set(o)}catch(err){render();alertBox('Não consegui salvar: '+err.message)}
+}
+function alertBox(m){const d=document.createElement('p');d.className='err';d.textContent=m;view.before(d);setTimeout(()=>d.remove(),5000)}
+let editing=null,q={t:'',e:'',m:'',tp:''};
+const $=id=>document.getElementById(id), view=$('view');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||('x'+Date.now());
+const safe=u=>/^https:\/\//i.test(u||'')?u:'';
+const byN=(a,b)=>(a.ordem??99)-(b.ordem??99)||String(a.nome).localeCompare(b.nome,'pt');
+const emp=id=>S.empresas.find(e=>e.id===id), mod=id=>S.modelos.find(m=>m.id===id);
+const empN=id=>id?(emp(id)?.nome||id):'Modelo base';
+const ini=s=>esc(String(s||'?').trim()[0]||'?');
+const ready=()=>got.ok;
+
+function rowItem(i,showEmp=true,showMod=true){
+  const sub=[showMod&&mod(i.modelo)?.nome,showEmp&&empN(i.empresa),i.tipo,i.onde].filter(Boolean).map(esc).join(' · ');
+  const l=safe(i.link);
+  return `<div class="row"><div class="ic">${ini(mod(i.modelo)?.nome||i.titulo)}</div><div class="t"><b>${esc(i.titulo)}</b><small>${sub}</small>${i.nota?`<small style="display:block">${esc(i.nota)}</small>`:''}</div>
+  <span class="tag ${i.status==='Pronto'?'ok':''}">${esc(i.status||'')}</span>${l?`<a class="lk" href="${esc(l)}" target="_blank" rel="noopener">Abrir ↗</a>`:''}<button class="mini" data-ed="${esc(i.id)}" type="button">Editar</button></div>`;
+}
+function matrix(){
+  const es=[...S.empresas].sort(byN), ms=[...S.modelos].sort(byN);
+  if(!ms.length) return '<p class="empty">Nenhum modelo ainda.</p>';
+  return `<div class="mx"><table><thead><tr><th></th>${es.map(e=>`<th title="${esc(e.nome)}">${esc(e.sigla||e.nome)}</th>`).join('')}</tr></thead><tbody>${ms.map(m=>`<tr><th class="r"><a href="#modelo-${esc(m.id)}" style="color:inherit;text-decoration:none">${esc(m.nome)}</a></th>${es.map(e=>{
+    const it=S.itens.filter(i=>i.modelo===m.id&&i.empresa===e.id);
+    if(it.length){const wip=it.every(i=>i.status!=='Pronto');return `<td><button type="button" class="dot on ${wip?'wip':''}" data-go="#modelo-${esc(m.id)}" title="${esc(m.nome)} · ${esc(e.nome)}: ${it.length} material(is)">${it.length>1?it.length:''}</button></td>`}
+    return `<td><button type="button" class="dot off" data-new="${esc(m.id)}|${esc(e.id)}" title="Criar ${esc(m.nome)} para ${esc(e.nome)}">+</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="legend"><span><i style="background:var(--wine)"></i>Já existe versão</span><span><i style="background:var(--blush);box-shadow:inset 0 0 0 2px var(--wine)"></i>Em andamento</span><span>+ Adaptar o modelo para essa empresa</span></div>`;
+}
+function vInicio(){
+  const reuso=S.modelos.filter(m=>new Set(S.itens.filter(i=>i.modelo===m.id&&i.empresa).map(i=>i.empresa)).size>1).length;
+  const and=S.itens.filter(i=>i.status!=='Pronto').length;
+  const rec=[...S.itens].sort((a,b)=>String(b.data||'').localeCompare(String(a.data||''))).slice(0,6);
+  return `<div class="top"><div><h1>Sua central de <em>modelos</em></h1><p>Tudo o que você cria, num lugar só: por empresa, por modelo, e o que dá para reaproveitar.</p></div></div>
+  <div class="stats"><div class="card stat hero"><b>${S.itens.length}</b><small>materiais guardados</small></div><div class="card stat"><b>${S.modelos.length}</b><small>modelos</small></div><div class="card stat"><b>${reuso}</b><small>modelos usados em mais de uma empresa</small></div><div class="card stat"><b>${and}</b><small>em andamento</small></div></div>
+  <div class="grid2"><section class="card sec"><h2>Mapa de <em>reaproveitamento</em></h2><p class="note">Cada linha é um modelo; cada coluna, uma empresa. Clique no + para adaptar um modelo para outra empresa.</p>${matrix()}</section>
+  <section class="card sec"><h2>Últimos <em>materiais</em></h2><p class="note">Os mais recentes primeiro.</p><div class="list">${rec.map(i=>rowItem(i)).join('')||'<p class="empty">Nada por aqui ainda.</p>'}</div></section></div>`;
+}
+function vModelos(){
+  const ms=[...S.modelos].sort(byN), tot=S.empresas.length||1;
+  return `<div class="top"><div><h1>Seus <em>modelos</em></h1><p>A matriz de cada entrega e as empresas que já têm uma versão dela.</p></div></div>
+  <div class="cards">${ms.map(m=>{const it=S.itens.filter(i=>i.modelo===m.id),ids=new Set(it.map(i=>i.empresa).filter(Boolean));
+   return `<a class="card mcard" href="#modelo-${esc(m.id)}"><h3>${esc(m.nome)}</h3><p>${esc(m.descricao||'')}</p><div class="chips">${S.empresas.filter(e=>ids.has(e.id)).map(e=>`<span class="chip has">${esc(e.sigla||e.nome)}</span>`).join('')||'<span class="chip">Só o modelo base</span>'}</div><div class="bar"><i style="width:${Math.round(ids.size/tot*100)}%"></i></div><span class="note">${ids.size} de ${S.empresas.length} empresas · ${it.length} material(is)</span></a>`}).join('')}</div>`;
+}
+function vModelo(id){
+  const m=mod(id); if(!m) return `<a class="back" href="#modelos">← Modelos</a><p class="empty">Modelo não encontrado.</p>`;
+  const it=S.itens.filter(i=>i.modelo===id), ids=new Set(it.map(i=>i.empresa)), falta=S.empresas.filter(e=>!ids.has(e.id)).sort(byN);
+  return `<a class="back" href="#modelos">← Modelos</a><div class="top"><div><h1><em>${esc(m.nome)}</em></h1><p>${esc(m.descricao||'')}</p></div><button class="btn" type="button" data-new="${esc(id)}|">+ Nova versão</button></div>
+  <div class="grid2"><section class="card sec"><h2>Versões</h2><p class="note">${it.length} material(is) a partir deste modelo.</p><div class="list">${it.map(i=>rowItem(i,true,false)).join('')||'<p class="empty">Nenhuma versão ainda.</p>'}</div></section>
+  ${id==='portal-rh'?`<section class="card sec" style="grid-column:1/-1"><h2>Andamento <em>por empresa</em></h2><p class="note">O passo a passo completo fica na página de cada empresa.</p><div class="list">${S.empresas.filter(e=>!SEM_PORTAL.includes(e.id)).sort(byN).map(e=>`<a class="row" href="#empresa-${esc(e.id)}" style="color:inherit;text-decoration:none"><div class="ic">${ini(e.nome)}</div><div class="t"><b>${esc(e.nome)}</b><div class="bar" style="margin-top:6px"><i style="width:${pct(e.id)}%"></i></div></div><span class="note">${pct(e.id)}%</span></a>`).join('')}</div></section>`:''}
+  <section class="card sec"><h2>Dá para <em>levar</em> para</h2><p class="note">Empresas que ainda não têm este modelo.</p><div class="chips">${falta.map(e=>`<button type="button" class="chip" style="cursor:pointer;background:none;min-height:36px" data-new="${esc(id)}|${esc(e.id)}">+ ${esc(e.nome)}</button>`).join('')||'<span class="note">Todas já têm.</span>'}</div></section></div>`;
+}
+function vEmpresas(){
+  const es=[...S.empresas].sort(byN);
+  return `<div class="top"><div><h1>Suas <em>empresas</em></h1><p>Clientes e organizações com quem você trabalha, e tudo o que já entregou para cada uma.</p></div></div>
+  <div class="cards">${es.map(e=>{const it=S.itens.filter(i=>i.empresa===e.id);return `<a class="card mcard" href="#empresa-${esc(e.id)}"><div style="display:flex;gap:12px;align-items:center"><div class="ic">${ini(e.nome)}</div><div><h3>${esc(e.nome)}</h3><span class="note">${esc([e.segmento,e.cidade].filter(Boolean).join(' · '))}</span></div></div><div class="chips">${[...new Set(it.map(i=>i.modelo))].map(x=>`<span class="chip">${esc(mod(x)?.nome||x)}</span>`).join('')||'<span class="note">Nenhum material ainda</span>'}</div></a>`}).join('')}</div>`;
+}
+function vEmpresa(id){
+  const e=emp(id); if(!e) return `<a class="back" href="#empresas">← Empresas</a><p class="empty">Empresa não encontrada.</p>`;
+  const it=S.itens.filter(i=>i.empresa===id), ms=[...new Set(it.map(i=>i.modelo))];
+  return `<a class="back" href="#empresas">← Empresas</a><div class="top"><div><h1><em>${esc(e.nome)}</em></h1><p>${esc([e.segmento,e.cidade].filter(Boolean).join(' · '))}</p></div><button class="btn" type="button" data-new="|${esc(id)}">+ Novo material</button></div>
+  ${SEM_PORTAL.includes(id)?'':vPortal(id)}
+  ${ms.map(x=>`<section class="card sec" style="margin-bottom:14px"><h2 style="font-size:26px">${esc(mod(x)?.nome||'Sem modelo')}</h2><div class="list">${it.filter(i=>i.modelo===x).map(i=>rowItem(i,false,false)).join('')}</div></section>`).join('')||'<p class="card empty">Nenhum material para esta empresa ainda.</p>'}`;
+}
+function vMateriais(){
+  return `<div class="top"><div><h1>Todos os <em>materiais</em></h1><p>Busque por nome, empresa, modelo ou tipo.</p></div></div>
+  <div class="filters"><input id="qT" placeholder="Buscar…" value="${esc(q.t)}"><select id="qE"><option value="">Todas as empresas</option><option value="-">Modelo base</option>${[...S.empresas].sort(byN).map(e=>`<option value="${esc(e.id)}"${q.e===e.id?' selected':''}>${esc(e.nome)}</option>`).join('')}</select><select id="qM"><option value="">Todos os modelos</option>${[...S.modelos].sort(byN).map(m=>`<option value="${esc(m.id)}"${q.m===m.id?' selected':''}>${esc(m.nome)}</option>`).join('')}</select></div>
+  <section class="card"><div class="list" id="res"></div></section>`;
+}
+function fillRes(){
+  const r=$('res'); if(!r) return; const t=q.t.toLowerCase();
+  const it=S.itens.filter(i=>(!q.e||(q.e==='-'?!i.empresa:i.empresa===q.e))&&(!q.m||i.modelo===q.m)&&(!t||[i.titulo,i.nota,i.tipo,i.onde,empN(i.empresa),mod(i.modelo)?.nome].join(' ').toLowerCase().includes(t)));
+  r.innerHTML=it.map(i=>rowItem(i)).join('')||'<p class="empty">Nada encontrado.</p>';
+}
+function render(){
+  if(!ready()) return;
+  $('nM').textContent=S.modelos.length;$('nE').textContent=S.empresas.length;$('nI').textContent=S.itens.length;
+  const h=location.hash.slice(1)||'inicio';
+  const top=h.startsWith('modelo-')?'modelos':h.startsWith('empresa-')?'empresas':h;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===top));
+  const sy=scrollY;
+  view.innerHTML=h.startsWith('modelo-')?vModelo(h.slice(7)):h.startsWith('empresa-')?vEmpresa(h.slice(8)):h==='modelos'?vModelos():h==='empresas'?vEmpresas():h==='materiais'?vMateriais():vInicio();
+  if(h==='materiais'){fillRes();$('qT').oninput=e=>{q.t=e.target.value;fillRes()};$('qE').onchange=e=>{q.e=e.target.value;fillRes()};$('qM').onchange=e=>{q.m=e.target.value;fillRes()}}
+  scrollTo(0,sy);
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+function opts(sel,list,val,base){sel.innerHTML=(base?`<option value="">${base}</option>`:'')+[...list].sort(byN).map(x=>`<option value="${esc(x.id)}">${esc(x.nome)}</option>`).join('')+'<option value="__novo">+ Criar novo…</option>';sel.value=val??'';}
+function openForm(it,pre={}){
+  editing=it||null;$('fErr').textContent='';
+  $('dT').innerHTML=it?'Editar <em>material</em>':'Novo <em>material</em>';
+  opts($('fMod'),S.modelos,it?.modelo??pre.m??S.modelos[0]?.id);opts($('fEmp'),S.empresas,it?.empresa??pre.e??'','Modelo base (sem empresa)');
+  const e=emp(it?.empresa??pre.e),m=mod(it?.modelo??pre.m);
+  $('fTit').value=it?.titulo??(m&&e?`${m.nome} – ${e.nome}`:'');$('fTipo').value=it?.tipo||'Documento';$('fSt').value=it?.status||(it?'Pronto':'Em andamento');$('fOnde').value=it?.onde||'Claude';$('fLink').value=it?.link||'';$('fNota').value=it?.nota||'';
+  $('fNM').value='';$('fNE').value='';$('lNM').hidden=$('fMod').value!=='__novo';$('lNE').hidden=$('fEmp').value!=='__novo';
+  $('fDel').hidden=!it;$('ov').classList.add('open');setTimeout(()=>$('fTit').focus(),30);
+}
+const closeF=()=>$('ov').classList.remove('open');
+$('fMod').onchange=e=>{$('lNM').hidden=e.target.value!=='__novo'};$('fEmp').onchange=e=>{$('lNE').hidden=e.target.value!=='__novo'};
+$('fCan').onclick=closeF;$('ov').onclick=e=>{if(e.target.id==='ov')closeF()};addEventListener('keydown',e=>{if(e.key==='Escape')closeF()});
+$('addBtn').onclick=()=>{const h=location.hash.slice(1);openForm(null,{m:h.startsWith('modelo-')?h.slice(7):undefined,e:h.startsWith('empresa-')?h.slice(8):undefined})};
+let delArm=false;
+$('fDel').onclick=async()=>{if(!editing)return;if(!delArm){delArm=true;$('fDel').textContent='Confirmar exclusão';setTimeout(()=>{delArm=false;$('fDel').textContent='Excluir'},4000);return}
+  try{await db.collection('itens').doc(editing.id).delete();closeF()}catch(err){$('fErr').textContent='Não consegui excluir: '+err.message}};
+$('frm').onsubmit=async e=>{e.preventDefault();$('fOk').disabled=true;
+  try{let m=$('fMod').value,em=$('fEmp').value;
+    if(m==='__novo'){const n=$('fNM').value.trim();if(!n)throw new Error('dê um nome ao novo modelo');m=slug(n);if(!mod(m))await db.collection('modelos').doc(m).set({nome:n,descricao:''})}
+    if(em==='__novo'){const n=$('fNE').value.trim();if(!n)throw new Error('dê um nome à nova empresa');em=slug(n);if(!emp(em))await db.collection('empresas').doc(em).set({nome:n})}
+    const d=new Date(),hoje=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const o={titulo:$('fTit').value.trim(),modelo:m,empresa:em,tipo:$('fTipo').value,status:$('fSt').value,onde:$('fOnde').value,link:$('fLink').value.trim(),nota:$('fNota').value.trim(),data:editing?.data||hoje};
+    const id=editing?.id||(slug(o.titulo)+'-'+Date.now().toString(36));
+    await db.collection('itens').doc(id).set(o);closeF();
+  }catch(err){$('fErr').textContent='Não consegui salvar: '+err.message}finally{$('fOk').disabled=false}};
+view.addEventListener('change',e=>{const t=e.target,eid=t.dataset.pe;if(!eid)return;
+  if(t.dataset.ps){const k=t.dataset.ps,v=t.checked;saveProg(eid,o=>{v?o.feito[k]=true:delete o.feito[k]})}
+  else if(t.dataset.pu){const k=t.dataset.pu,v=t.value.trim();if(v&&!/^https:\/\//i.test(v)){alertBox('A URL precisa começar com https://');return}
+    saveProg(eid,o=>{if(v){o.urls[k]=v;o.feito[k]=true}else delete o.urls[k]})}});
+view.addEventListener('click',e=>{const b=e.target.closest('[data-ed],[data-new],[data-go]');if(!b)return;
+  if(b.dataset.ed){openForm(S.itens.find(i=>i.id===b.dataset.ed))}
+  else if(b.dataset.go){location.hash=b.dataset.go}
+  else{const[m,em]=b.dataset.new.split('|');openForm(null,{m:m||undefined,e:em||''})}});
+
+const ld=()=>$('loading');
+function abrirChave(){$('kErr').textContent='';$('kIn').value='';$('ovK').classList.add('open');setTimeout(()=>$('kIn').focus(),30)}
+function btnChave(){$('keyBtn').textContent=chave?'Sair da edição':'Entrar para editar'}
+$('keyBtn').onclick=()=>{if(chave){chave='';try{localStorage.removeItem('central_chave')}catch(x){}btnChave()}else abrirChave()};
+$('kCan').onclick=()=>$('ovK').classList.remove('open');
+$('frmK').onsubmit=async e=>{e.preventDefault();const k=$('kIn').value.trim();if(!SCRIPT_URL){$('kErr').textContent='A planilha ainda não foi ligada (veja o README).';return}
+  try{const j=await (await fetch(SCRIPT_URL+'?acao=ping&chave='+encodeURIComponent(k))).json();if(!j.ok)throw 0;chave=k;try{localStorage.setItem('central_chave',k)}catch(x){}$('ovK').classList.remove('open');btnChave()}
+  catch(x){$('kErr').textContent='Chave incorreta ou planilha fora do ar.'}};
+function aviso(html){$('aviso').innerHTML=html}
+async function carregar(){
+  const tm=setTimeout(()=>{if(!ready()&&ld())ld().textContent='Está demorando para carregar. Confira sua conexão ou abra a página de novo.'},10000);
+  try{
+    let d,vazio=false;
+    if(SCRIPT_URL){d=await (await fetch(SCRIPT_URL+'?acao=listar')).json();if(d.vazio){vazio=true;d=await (await fetch('dados.json',{cache:'no-store'})).json()}}
+    else d=await (await fetch('dados.json',{cache:'no-store'})).json();
+    for(const c of ['empresas','modelos','itens','progresso'])S[c]=Array.isArray(d[c])?d[c].map(x=>({...x,id:String(x.id)})):[];
+    got.ok=1;clearTimeout(tm);render();
+    if(!SCRIPT_URL)aviso('<span><b>Modo leitura.</b> Para cadastrar e marcar o checklist, ligue a planilha do Google (passo a passo no README).</span>');
+    else if(vazio)aviso('<span>A planilha está vazia. Copie para ela os dados iniciais da central.</span><button class="btn" type="button" id="impBtn">Copiar dados iniciais</button>');
+  }catch(err){clearTimeout(tm);if(ld())ld().textContent='Não consegui carregar: '+err.message}
+}
+document.addEventListener('click',async e=>{if(e.target.id!=='impBtn')return;e.target.disabled=true;
+  try{const d={};for(const c of ['empresas','modelos','itens','progresso'])d[c]=S[c];await enviar({acao:'importar',dados:d});aviso('');carregar()}
+  catch(err){e.target.disabled=false;alertBox('Não consegui copiar: '+err.message)}});
+btnChave();carregar();
+}
+</script>
+</body>
+</html>

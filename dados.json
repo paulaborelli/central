@@ -1,0 +1,431 @@
+{
+ "empresas": [
+  {
+   "id": "hd",
+   "nome": "HD Distribuidora",
+   "sigla": "HD",
+   "segmento": "Distribuidora",
+   "cidade": "",
+   "ordem": 1
+  },
+  {
+   "id": "copagril",
+   "nome": "Copagril",
+   "sigla": "Copagril",
+   "segmento": "Cooperativa",
+   "cidade": "",
+   "ordem": 2
+  },
+  {
+   "id": "zenfisio",
+   "nome": "ZenFisio",
+   "sigla": "ZenFisio",
+   "segmento": "Empresa onde é gestora",
+   "cidade": "",
+   "ordem": 3
+  },
+  {
+   "id": "dimagem",
+   "nome": "Dimagem",
+   "sigla": "Dimagem",
+   "segmento": "Clínica de diagnóstico por imagem",
+   "cidade": "Ijuí",
+   "ordem": 4
+  },
+  {
+   "id": "lambari",
+   "nome": "Estação Lambari",
+   "sigla": "Lambari",
+   "segmento": "Posto de combustíveis · Grupo Lambari",
+   "cidade": "Ijuí e São Borja",
+   "ordem": 5
+  },
+  {
+   "id": "acici",
+   "nome": "ACICI",
+   "sigla": "ACICI",
+   "segmento": "Associação Comercial e Industrial",
+   "cidade": "Ijuí",
+   "ordem": 6
+  },
+  {
+   "id": "gotrampo",
+   "nome": "GoTrampo",
+   "sigla": "GoTrampo",
+   "segmento": "Sua plataforma de vagas",
+   "cidade": "Ijuí",
+   "ordem": 7
+  }
+ ],
+ "modelos": [
+  {
+   "id": "portal-rh",
+   "nome": "Portal de RH",
+   "descricao": "Site da empresa para o colaborador, com formulários (avaliação, ouvidoria) ligados ao Google.",
+   "ordem": 1
+  },
+  {
+   "id": "avaliacao-desempenho",
+   "nome": "Avaliação de desempenho",
+   "descricao": "Formulários de avaliação do colaborador por área ou cargo.",
+   "ordem": 2
+  },
+  {
+   "id": "descricao-cargos",
+   "nome": "Descrição de cargos",
+   "descricao": "Descrições de cargo e trilhas de carreira no padrão da empresa.",
+   "ordem": 3
+  },
+  {
+   "id": "cargos-salarios",
+   "nome": "Cargos, salários e remuneração",
+   "descricao": "Plano de cargos e salários, pesquisa salarial regional e estruturas de comissão.",
+   "ordem": 4
+  },
+  {
+   "id": "competencias",
+   "nome": "Modelo de competências",
+   "descricao": "Mapa de competências e guia de implantação.",
+   "ordem": 5
+  },
+  {
+   "id": "clima",
+   "nome": "Pesquisa de clima",
+   "descricao": "Questionário, aplicação e relatório final da pesquisa de clima organizacional.",
+   "ordem": 6
+  },
+  {
+   "id": "reconhecimento",
+   "nome": "Programa de reconhecimento",
+   "descricao": "Programa de incentivo e reconhecimento para a equipe.",
+   "ordem": 7
+  },
+  {
+   "id": "selecao",
+   "nome": "Parecer de seleção",
+   "descricao": "Entrevistas, avaliação de perfil e parecer escrito do candidato, incluindo o palográfico.",
+   "ordem": 8
+  },
+  {
+   "id": "pop",
+   "nome": "POP",
+   "descricao": "Procedimento Operacional Padrão de uma função ou rotina.",
+   "ordem": 9
+  },
+  {
+   "id": "feedback-1a1",
+   "nome": "1:1 e feedback",
+   "descricao": "Roteiro de reuniões individuais de acompanhamento e feedback.",
+   "ordem": 10
+  },
+  {
+   "id": "manual-conduta",
+   "nome": "Manual de conduta e cultura",
+   "descricao": "Manual com valores, regras de convivência e cultura da empresa.",
+   "ordem": 11
+  },
+  {
+   "id": "painel-indicadores",
+   "nome": "Painel de indicadores",
+   "descricao": "Painel e dossiê com números da operação, funil e ranking.",
+   "ordem": 12
+  },
+  {
+   "id": "central-gestao",
+   "nome": "Central de gestão",
+   "descricao": "Página com financeiro, plano de ação, indicadores e CRM de um negócio.",
+   "ordem": 13
+  }
+ ],
+ "itens": [
+  {
+   "id": "portal-zenfisio",
+   "titulo": "Portal de RH – ZenFisio (base para as outras empresas)",
+   "modelo": "portal-rh",
+   "empresa": "zenfisio",
+   "tipo": "Site / Portal",
+   "status": "Pronto",
+   "onde": "GitHub",
+   "link": "https://paulaborelli.github.io/zenfisio/",
+   "nota": "O mais completo: 22 telas ligadas a 10 planilhas do Google. É a base do passo a passo de cada empresa.",
+   "data": "2026-08-01"
+  },
+  {
+   "id": "portal-hd",
+   "titulo": "Portal de RH – HD Distribuidora",
+   "modelo": "portal-rh",
+   "empresa": "hd",
+   "tipo": "Site / Portal",
+   "status": "Pronto",
+   "onde": "GitHub",
+   "link": "https://hddistribuidora.github.io/hd/",
+   "nota": "Versão anterior, adaptada do portal da ZenFisio: identidade trocada de verde para azul-escuro, formulários de Avaliação e Ouvidoria via Google Apps Script. Fica em outra conta do GitHub (hddistribuidora).",
+   "data": "2026-08-20"
+  },
+  {
+   "id": "manual-base",
+   "titulo": "Manual de Conduta e Cultura – ZenFisio",
+   "modelo": "manual-conduta",
+   "empresa": "zenfisio",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "GitHub",
+   "link": "https://paulaborelli.github.io/zenfisio/manual/",
+   "nota": "Fica dentro do Portal de RH da ZenFisio.",
+   "data": "2026-09-01"
+  },
+  {
+   "id": "aval-hd",
+   "titulo": "Formulário de Avaliação do Colaborador – HD",
+   "modelo": "avaliacao-desempenho",
+   "empresa": "hd",
+   "tipo": "Formulário",
+   "status": "Pronto",
+   "onde": "Google Drive",
+   "link": "",
+   "nota": "Dentro do Portal de RH da HD.",
+   "data": "2026-08-20"
+  },
+  {
+   "id": "aval-zenfisio",
+   "titulo": "Avaliação de desempenho – CS, Produto e Marketing",
+   "modelo": "avaliacao-desempenho",
+   "empresa": "zenfisio",
+   "tipo": "Formulário",
+   "status": "Pronto",
+   "onde": "Typeform",
+   "link": "",
+   "nota": "Um formulário por área.",
+   "data": "2026-07-15"
+  },
+  {
+   "id": "cargos-copagril",
+   "titulo": "Trilha de armazém: Auxiliar a Armazenista III – Copagril",
+   "modelo": "descricao-cargos",
+   "empresa": "copagril",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Computador",
+   "link": "",
+   "nota": "Seguindo o template interno de RH da Copagril.",
+   "data": "2026-08-10"
+  },
+  {
+   "id": "cargos-dimagem",
+   "titulo": "Descrição de cargo – Auxiliar de sala de pacientes – Dimagem",
+   "modelo": "descricao-cargos",
+   "empresa": "dimagem",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Computador",
+   "link": "",
+   "nota": "",
+   "data": "2026-08-12"
+  },
+  {
+   "id": "pop-dimagem",
+   "titulo": "POP – Auxiliar de sala de pacientes – Dimagem",
+   "modelo": "pop",
+   "empresa": "dimagem",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Computador",
+   "link": "",
+   "nota": "",
+   "data": "2026-08-12"
+  },
+  {
+   "id": "pcs-zenfisio",
+   "titulo": "Plano de Cargos e Salários ZenFisio – Avaliação e Proposta",
+   "modelo": "cargos-salarios",
+   "empresa": "zenfisio",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Claude",
+   "link": "https://claude.ai/artifact/LcwXsWKXNf3E1DufhY7v3v",
+   "nota": "",
+   "data": "2026-10-12"
+  },
+  {
+   "id": "salarios-acici",
+   "titulo": "Pesquisa salarial da equipe – ACICI",
+   "modelo": "cargos-salarios",
+   "empresa": "acici",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Computador",
+   "link": "",
+   "nota": "Comparado com o mercado de Ijuí e noroeste do RS (CAGED e piso estadual).",
+   "data": "2026-08-05"
+  },
+  {
+   "id": "comissao-dimagem",
+   "titulo": "Remuneração e comissão – Representante comercial – Dimagem",
+   "modelo": "cargos-salarios",
+   "empresa": "dimagem",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Computador",
+   "link": "",
+   "nota": "CLT x PJ, reembolso de viagem e comissão por resultado.",
+   "data": "2026-08-14"
+  },
+  {
+   "id": "comp-copagril",
+   "titulo": "Modelo de Competências Copagril – PAEX 2027 (OE11)",
+   "modelo": "competencias",
+   "empresa": "copagril",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Claude",
+   "link": "https://claude.ai/artifact/FBd2F75QWzbuZvexmqjRc4",
+   "nota": "",
+   "data": "2026-11-17"
+  },
+  {
+   "id": "guia-comp-copagril",
+   "titulo": "Guia de Implantação do Modelo de Competências – Copagril",
+   "modelo": "competencias",
+   "empresa": "copagril",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Claude",
+   "link": "https://claude.ai/artifact/UBTZa9QnC9nXA8CdzJKjUy",
+   "nota": "",
+   "data": "2026-12-08"
+  },
+  {
+   "id": "clima-lambari",
+   "titulo": "Relatório Final – Pesquisa de Clima – Estação",
+   "modelo": "clima",
+   "empresa": "lambari",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Claude",
+   "link": "https://claude.ai/artifact/QrdYDJ3RGQSBDmN6F9zmwV",
+   "nota": "",
+   "data": "2026-12-07"
+  },
+  {
+   "id": "reconhecimento-lambari",
+   "titulo": "Programa de reconhecimento dos frentistas – Estação Lambari",
+   "modelo": "reconhecimento",
+   "empresa": "lambari",
+   "tipo": "Documento",
+   "status": "Em andamento",
+   "onde": "Claude",
+   "link": "",
+   "nota": "",
+   "data": "2026-11-20"
+  },
+  {
+   "id": "selecao-hd",
+   "titulo": "Pareceres – vendedores comerciais – HD",
+   "modelo": "selecao",
+   "empresa": "hd",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Computador",
+   "link": "",
+   "nota": "Inclui vaga para Chapecó/SC.",
+   "data": "2026-08-18"
+  },
+  {
+   "id": "selecao-copagril",
+   "titulo": "Parecer – analista de crédito e cobrança – Copagril",
+   "modelo": "selecao",
+   "empresa": "copagril",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Computador",
+   "link": "",
+   "nota": "",
+   "data": "2026-08-18"
+  },
+  {
+   "id": "palografico-base",
+   "titulo": "Parecer palográfico – Motorista de cargas líquidas inflamáveis",
+   "modelo": "selecao",
+   "empresa": "",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Claude",
+   "link": "",
+   "nota": "Estrutura: produtividade e ritmo; pressão e energia; organização e normas; estabilidade emocional; riscos; síntese.",
+   "data": "2026-11-25"
+  },
+  {
+   "id": "1a1-zenfisio",
+   "titulo": "Modelo de 1:1 de acompanhamento e feedback – Liderança de Marketing",
+   "modelo": "feedback-1a1",
+   "empresa": "zenfisio",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Claude",
+   "link": "https://claude.ai/artifact/KYgtS6Wu8C2awhTEvYHgLq",
+   "nota": "",
+   "data": "2026-10-15"
+  },
+  {
+   "id": "painel-aci",
+   "titulo": "Painel ACI GoTrampo",
+   "modelo": "painel-indicadores",
+   "empresa": "acici",
+   "tipo": "Painel",
+   "status": "Pronto",
+   "onde": "Claude",
+   "link": "https://claude.ai/artifact/BAFhUbVRvem2hiR7gJL2yX",
+   "nota": "",
+   "data": "2026-09-10"
+  },
+  {
+   "id": "dossie-aci",
+   "titulo": "Dossiê ACI GoTrampo",
+   "modelo": "painel-indicadores",
+   "empresa": "acici",
+   "tipo": "Painel",
+   "status": "Pronto",
+   "onde": "Claude",
+   "link": "https://claude.ai/artifact/P6zD9vzBLbBbmBwYtqA2bV",
+   "nota": "77 empresas parceiras e 172 vagas, de 2022 a 2026.",
+   "data": "2026-09-10"
+  },
+  {
+   "id": "painel-dimagem",
+   "titulo": "Painel de Gestão – Dimagem (contatos e ponto)",
+   "modelo": "painel-indicadores",
+   "empresa": "dimagem",
+   "tipo": "Painel",
+   "status": "Pronto",
+   "onde": "GitHub",
+   "link": "https://github.com/paulaborelli/dimagem/tree/main/painel-gestao",
+   "nota": "Planilha Dimagem_PainelGestao_2026 com instruções de preenchimento.",
+   "data": "2026-11-06"
+  },
+  {
+   "id": "relatorios-gotrampo",
+   "titulo": "Relatórios GoTrampo – análise e sugestões",
+   "modelo": "painel-indicadores",
+   "empresa": "gotrampo",
+   "tipo": "Documento",
+   "status": "Pronto",
+   "onde": "Claude",
+   "link": "https://claude.ai/artifact/4EC5xZLKcGySyLutfG9EZ1",
+   "nota": "",
+   "data": "2026-10-15"
+  },
+  {
+   "id": "central-gotrampo",
+   "titulo": "GoTrampo – Central (Financeiro, Plano de ação, Indicadores, CRM)",
+   "modelo": "central-gestao",
+   "empresa": "gotrampo",
+   "tipo": "Site / Portal",
+   "status": "Pronto",
+   "onde": "GitHub",
+   "link": "https://paulaborelli.github.io/gotrampo/",
+   "nota": "Calendário de conteúdo ainda marcado como “em breve”.",
+   "data": "2026-12-10"
+  }
+ ],
+ "progresso": []
+}
