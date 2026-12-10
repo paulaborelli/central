@@ -1,6 +1,6 @@
 # Central de modelos
 
-Todos os materiais de RH da Paula Borelli (Contemporânea RH) num lugar só: por empresa, por modelo e com o mapa do que dá para reaproveitar. Cada empresa tem o passo a passo para montar o Portal de RH a partir do portal da ZenFisio.
+Todos os materiais de RH da Paula Borelli (GoTrampo) num lugar só: por empresa, por modelo e com o mapa do que dá para reaproveitar. Cada empresa tem o passo a passo para montar o Portal de RH a partir do portal da ZenFisio.
 
 Endereço: **https://paulaborelli.github.io/central/**
 
