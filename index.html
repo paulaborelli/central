@@ -95,6 +95,7 @@ main{padding:clamp(20px,3.4vw,44px);max-width:1240px;width:100%}
 .lk{font-size:13.5px;font-weight:600;text-decoration:none;white-space:nowrap;padding:8px 4px}
 .mini{background:none;border:0;color:var(--mute);cursor:pointer;font-size:13px;padding:8px 6px;min-height:36px}
 .mini:hover{color:var(--wine)}
+.semarq{color:#b3261e;border:1px dashed currentColor;border-radius:999px;padding:6px 12px}
 .how{background:var(--blush);border-radius:14px;padding:14px 16px;font-size:14px;margin:0 0 14px}
 .how ol{margin:6px 0 0;padding-left:20px}.how li{margin:3px 0}
 .grp{font:400 22px "Instrument Serif",serif;margin:18px 0 4px;color:var(--wine)}
@@ -232,8 +233,8 @@ const ready=()=>got.ok;
 function rowItem(i,showEmp=true,showMod=true){
   const sub=[showMod&&mod(i.modelo)?.nome,showEmp&&empN(i.empresa),i.tipo,i.onde].filter(Boolean).map(esc).join(' · ');
   const l=safe(i.link);
-  return `<div class="row"><div class="ic">${ini(mod(i.modelo)?.nome||i.titulo)}</div><div class="t"><b>${esc(i.titulo)}</b><small>${sub}</small>${i.nota?`<small style="display:block">${esc(i.nota)}</small>`:''}</div>
-  <span class="tag ${i.status==='Pronto'?'ok':''}">${esc(i.status||'')}</span>${l?`<a class="lk" href="${esc(l)}" target="_blank" rel="noopener">Abrir ↗</a>`:''}<button class="mini" data-ed="${esc(i.id)}" type="button">Editar</button></div>`;
+  return `<div class="row"${l?'':' style="opacity:.75"'}><div class="ic">${ini(mod(i.modelo)?.nome||i.titulo)}</div><div class="t"><b>${esc(i.titulo)}</b><small>${sub}</small>${i.nota?`<small style="display:block">${esc(i.nota)}</small>`:''}</div>
+  ${l?`<span class="tag ${i.status==='Pronto'?'ok':''}">${esc(i.status||'')}</span><a class="lk" href="${esc(l)}" target="_blank" rel="noopener">Abrir ↗</a><button class="mini" data-ed="${esc(i.id)}" type="button">Editar</button>`:`<button class="mini semarq" data-ed="${esc(i.id)}" type="button">Sem arquivo · adicionar link</button>`}</div>`;
 }
 function matrix(){
   const es=[...S.empresas].sort(byN), ms=[...S.modelos].sort(byN);
