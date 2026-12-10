@@ -170,7 +170,7 @@ main{padding:clamp(20px,3.4vw,44px);max-width:1240px;width:100%}
 <script>
 {
 // Cole aqui a URL do Apps Script da planilha (termina em /exec). Vazia = só leitura, a partir do dados.json.
-const SCRIPT_URL='';
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzbEkJEZS3ndgXxMC9VU9oACd9-3AvGypoFo3F7CnIfVq3QcaO8xBZI1rZhE3zzVqAr/exec';
 let chave='';try{chave=localStorage.getItem('central_chave')||''}catch(x){}
 async function enviar(body){
   if(!SCRIPT_URL) throw new Error('a planilha ainda não foi ligada (veja o README)');
